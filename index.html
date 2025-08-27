@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Samgyup Date?</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      background: #ffecec;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 28px;
+      color: #ff4d6d;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+      position: relative;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #yesBtn {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: #999;
+      color: white;
+      position: relative;
+    }
+
+    #dateInput {
+      margin-top: 20px;
+      display: none;
+      font-size: 18px;
+      text-align: center;
+    }
+
+    input[type="date"] {
+      padding: 8px;
+      border: 2px solid #ff4d6d;
+      border-radius: 8px;
+    }
+
+    /* Confetti */
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background-color: red;
+      top: -10px;
+      animation: fall 3s linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Do you want to eat Samgyup with me? 🥓🍖</h1>
+
+  <div class="buttons" id="buttons">
+    <button id="yesBtn">Yes 💕</button>
+    <button id="noBtn">No 🙅‍♀️</button>
+  </div>
+
+  <div id="dateInput">
+    <h2>Yay! 🥰 Choose the date for our Samgyup date!</h2>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const buttons = document.getElementById("buttons");
+    const dateInput = document.getElementById("dateInput");
+
+    // Confetti generator
+    function launchConfetti() {
+      for (let i = 0; i < 50; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left = Math.random() * window.innerWidth + "px";
+        confetti.style.backgroundColor =
+          ["#ff4d6d", "#ffd700", "#4caf50", "#2196f3", "#ff9800"][
+            Math.floor(Math.random() * 5)
+          ];
+        confetti.style.animationDuration = 2 + Math.random() * 2 + "s";
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 4000);
+      }
+    }
+
+    // Handle Yes button click
+    yesBtn.addEventListener("click", () => {
+      buttons.style.display = "none"; // hide buttons
+      dateInput.style.display = "block"; // show date input
+      launchConfetti(); // 🎉
+    });
+
+    // Handle No button click (make it move and shrink)
+    noBtn.addEventListener("click", () => {
+      // shrink the No button font
+      let currentSize = parseFloat(window.getComputedStyle(noBtn).fontSize);
+      let newSize = Math.max(currentSize - 2, 10); // minimum 10px
+      noBtn.style.fontSize = newSize + "px";
+
+      // shrink padding relative to font size
+      let padding = Math.max(newSize / 2, 4);
+      noBtn.style.padding = `${padding}px ${padding * 2}px`;
+
+      // move randomly
+      let x = Math.floor(Math.random() * (window.innerWidth - 100));
+      let y = Math.floor(Math.random() * (window.innerHeight - 100));
+      noBtn.style.position = "absolute";
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+
+      // make Yes button bigger
+      let yesSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+      yesBtn.style.fontSize = yesSize + 2 + "px";
+      yesBtn.style.padding = "18px 35px";
+    });
+  </script>
+
+</body>
+</html>
